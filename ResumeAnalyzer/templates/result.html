@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🤖 AI Resume Analyzer</h1>
+
+        <p>
+            Professional Resume Analysis Report
+        </p>
+
+    </div>
+
+
+    <!-- SCORE CARDS -->
+
+    <div class="score-row">
+
+        <div class="score-card resume-score-card">
+
+            <h3>📊 Resume Score</h3>
+
+            <div class="score">
+                {{ score }}/100
+            </div>
+
+            <p>
+                Overall Resume Quality
+            </p>
+
+        </div>
+
+
+        <div class="score-card job-score-card">
+
+            <h3>🎯 Job Match</h3>
+
+            <div class="score">
+                {{ match_percentage }}%
+            </div>
+
+            <p>
+                Match with Job Description
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCORE BREAKDOWN -->
+
+    <div class="section breakdown-section">
+
+        <h2>
+            📊 Resume Score Breakdown
+        </h2>
+
+
+        <!-- SKILLS -->
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-title">
+
+                <span>
+                    💻 Technical Skills
+                </span>
+
+                <span>
+                    {{ breakdown['Skills'] }}/30
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill skills-progress"
+                    data-width="{{ skills_percent }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-title">
+
+                <span>
+                    🎓 Education
+                </span>
+
+                <span>
+                    {{ breakdown['Education'] }}/20
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill education-progress"
+                    data-width="{{ education_percent }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-title">
+
+                <span>
+                    📁 Projects
+                </span>
+
+                <span>
+                    {{ breakdown['Projects'] }}/20
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill projects-progress"
+                    data-width="{{ projects_percent }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPERIENCE -->
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-title">
+
+                <span>
+                    💼 Experience / Internship
+                </span>
+
+                <span>
+                    {{ breakdown['Experience'] }}/15
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill experience-progress"
+                    data-width="{{ experience_percent }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CERTIFICATIONS -->
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-title">
+
+                <span>
+                    🏆 Certifications
+                </span>
+
+                <span>
+                    {{ breakdown['Certifications'] }}/15
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill certification-progress"
+                    data-width="{{ certifications_percent }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MATCHED SKILLS -->
+
+    <div class="section">
+
+        <h2>
+            ✅ Matched Skills
+        </h2>
+
+        {% if matched_skills %}
+
+        <div class="skills-container">
+
+            {% for skill in matched_skills %}
+
+            <span class="skill matched">
+                ✓ {{ skill }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p>
+            No matching skills found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MISSING SKILLS -->
+
+    <div class="section">
+
+        <h2>
+            ⚠️ Missing Skills
+        </h2>
+
+        {% if missing_skills %}
+
+        <div class="skills-container">
+
+            {% for skill in missing_skills %}
+
+            <span class="skill missing">
+                ✗ {{ skill }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="success">
+            🎉 No missing skills found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RESUME SKILLS -->
+
+    <div class="section">
+
+        <h2>
+            💻 Skills Found in Resume
+        </h2>
+
+        {% if skills %}
+
+        <div class="skills-container">
+
+            {% for skill in skills %}
+
+            <span class="skill resume-skill">
+                ✓ {{ skill }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p>
+            No skills detected.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SUGGESTIONS -->
+
+    <div class="section suggestions-section">
+
+        <h2>
+            💡 Resume Suggestions
+        </h2>
+
+        {% if suggestions %}
+
+        <ul class="suggestion-list">
+
+            {% for suggestion in suggestions %}
+
+            <li>
+                {{ suggestion }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            Your resume looks good!
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- EXTRACTED TEXT -->
+
+    <div class="section">
+
+        <h2>
+            📄 Extracted Resume Text
+        </h2>
+
+        <div class="resume-text">
+{{ text }}
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="button-area">
+
+        <a href="/">
+
+            <button type="button">
+                ← Analyze Another Resume
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const progressBars =
+        document.querySelectorAll(
+            ".progress-fill"
+        );
+
+    progressBars.forEach(function(bar) {
+
+        const width =
+            bar.getAttribute("data-width");
+
+        bar.style.width =
+            width + "%";
+
+    });
+
+</script>
+
+</body>
+
+</html>

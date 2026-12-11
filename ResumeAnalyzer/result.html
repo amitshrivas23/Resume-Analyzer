@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p>Professional Resume Analysis Report</p>
+
+    </div>
+
+
+    <!-- SCORE SECTION -->
+
+    <div class="score-row">
+
+        <div class="score-card">
+
+            <h3>Resume Score</h3>
+
+            <div class="score">
+
+                {{ score }}/100
+
+            </div>
+
+            <p>Overall Resume Score</p>
+
+        </div>
+
+
+        <div class="score-card">
+
+            <h3>Job Match</h3>
+
+            <div class="score">
+
+                {{ match_percentage }}%
+
+            </div>
+
+            <p>Match with Job Description</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MATCHED SKILLS -->
+
+    <div class="section">
+
+        <h2>✓ Matched Skills</h2>
+
+        {% if matched_skills %}
+
+        <div class="skills-container">
+
+            {% for skill in matched_skills %}
+
+            <span class="skill matched">
+
+                ✓ {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No matching skills found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MISSING SKILLS -->
+
+    <div class="section">
+
+        <h2>⚠ Missing Skills</h2>
+
+        {% if missing_skills %}
+
+        <div class="skills-container">
+
+            {% for skill in missing_skills %}
+
+            <span class="skill missing">
+
+                ✗ {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="success">
+
+            Excellent! No missing skills found.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RESUME SKILLS -->
+
+    <div class="section">
+
+        <h2>💻 Skills Found in Resume</h2>
+
+        {% if skills %}
+
+        <div class="skills-container">
+
+            {% for skill in skills %}
+
+            <span class="skill resume-skill">
+
+                ✓ {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+
+            No skills detected.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SUGGESTIONS -->
+
+    <div class="section">
+
+        <h2>💡 Resume Suggestions</h2>
+
+        {% if suggestions %}
+
+        <ul class="suggestion-list">
+
+            {% for suggestion in suggestions %}
+
+            <li>
+
+                {{ suggestion }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- EXTRACTED RESUME TEXT -->
+
+    <div class="section">
+
+        <h2>📄 Extracted Resume Text</h2>
+
+        <div class="resume-text">
+
+            {{ text }}
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTON -->
+
+    <div class="button-area">
+
+        <a href="/">
+
+            <button>
+
+                Analyze Another Resume
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

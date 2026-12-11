@@ -1,0 +1,452 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8f4ff
+        );
+
+    color: #222;
+}
+
+
+/* =========================
+   RESULT CONTAINER
+========================= */
+
+.result-container {
+
+    width: 92%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+
+    text-align: center;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+}
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 34px;
+}
+
+.header p {
+
+    margin-top: 10px;
+}
+
+
+/* =========================
+   SCORE CARDS
+========================= */
+
+.score-row {
+
+    display: flex;
+
+    gap: 25px;
+
+    margin-top: 30px;
+}
+
+.score-card {
+
+    flex: 1;
+
+    text-align: center;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px
+        rgba(0, 0, 0, 0.12);
+}
+
+.resume-score-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #38bdf8
+        );
+}
+
+.job-score-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #ec4899
+        );
+}
+
+.score {
+
+    font-size: 48px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: white;
+
+    border-left:
+        6px solid #7c3aed;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.06);
+}
+
+.section h2 {
+
+    margin-top: 0;
+}
+
+
+/* =========================
+   SCORE BREAKDOWN
+========================= */
+
+.breakdown-section {
+
+    background: #f8faff;
+}
+
+.breakdown-item {
+
+    margin: 22px 0;
+}
+
+.breakdown-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 16px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 20px;
+
+    transition:
+        width 1s ease;
+}
+
+.skills-progress {
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #38bdf8
+        );
+}
+
+.education-progress {
+
+    background:
+        linear-gradient(
+            90deg,
+            #7c3aed,
+            #a855f7
+        );
+}
+
+.projects-progress {
+
+    background:
+        linear-gradient(
+            90deg,
+            #ec4899,
+            #f97316
+        );
+}
+
+.experience-progress {
+
+    background:
+        linear-gradient(
+            90deg,
+            #059669,
+            #34d399
+        );
+}
+
+.certification-progress {
+
+    background:
+        linear-gradient(
+            90deg,
+            #f59e0b,
+            #facc15
+        );
+}
+
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills-container {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.skill {
+
+    padding:
+        10px 17px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+}
+
+.matched {
+
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.missing {
+
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+.resume-skill {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+}
+
+
+/* =========================
+   SUGGESTIONS
+========================= */
+
+.suggestions-section {
+
+    background: #fffaf0;
+
+    border-left-color:
+        #f59e0b;
+}
+
+.suggestion-list {
+
+    margin: 0;
+
+    padding-left: 25px;
+}
+
+.suggestion-list li {
+
+    margin: 12px 0;
+
+    padding: 14px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    border-left:
+        4px solid #f59e0b;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   RESUME TEXT
+========================= */
+
+.resume-text {
+
+    background: #f8fafc;
+
+    border:
+        1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    max-height: 600px;
+
+    overflow-y: auto;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.button-area {
+
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.button-area button {
+
+    padding:
+        15px 30px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s;
+}
+
+.button-area button:hover {
+
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .score-row {
+
+        flex-direction: column;
+    }
+
+    .result-container {
+
+        width: 95%;
+
+        padding: 20px;
+
+        margin: 20px auto;
+    }
+
+    .header h1 {
+
+        font-size: 27px;
+    }
+
+    .score {
+
+        font-size: 40px;
+    }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .home-container {
+            width: 92%;
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .home-header {
+            text-align: center;
+            padding: 35px;
+            border-radius: 18px;
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+            color: white;
+        }
+
+        .home-header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .home-header p {
+            margin-top: 12px;
+        }
+
+        .form-section {
+            margin-top: 30px;
+        }
+
+        .form-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #7c3aed;
+            border-radius: 12px;
+            background: #faf8ff;
+        }
+
+        .job-input {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+        }
+
+        .analyze-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .analyze-button:hover {
+            opacity: 0.9;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eff6ff;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="home-container">
+
+    <div class="home-header">
+
+        <h1>🤖 AI Resume Analyzer</h1>
+
+        <p>
+            Upload your resume and analyze your skills,
+            score and job compatibility.
+        </p>
+
+    </div>
+
+
+    <form
+        action="/analyze"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <!-- RESUME -->
+
+        <div class="form-section">
+
+            <label>
+                📄 Upload Resume PDF
+            </label>
+
+            <input
+                class="file-input"
+                type="file"
+                name="resume"
+                accept=".pdf"
+                required
+            >
+
+        </div>
+
+
+        <!-- JOB DESCRIPTION -->
+
+        <div class="form-section">
+
+            <label>
+                💼 Job Description
+            </label>
+
+            <textarea
+                class="job-input"
+                name="job_description"
+                placeholder="Paste the job description here..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            class="analyze-button"
+            type="submit"
+        >
+            🚀 Analyze Resume
+        </button>
+
+    </form>
+
+
+    <div class="info-box">
+
+        <strong>What this software checks:</strong>
+
+        <br><br>
+
+        📊 Resume Score<br>
+
+        💻 Technical Skills<br>
+
+        🎓 Education<br>
+
+        📁 Projects<br>
+
+        💼 Experience<br>
+
+        🏆 Certifications<br>
+
+        🎯 Job Match<br>
+
+        💡 Resume Suggestions
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
